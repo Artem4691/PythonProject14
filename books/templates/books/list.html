@@ -1,0 +1,40 @@
+{% extends "books/base.html" %}
+
+{% block title %}Каталог книг — BookShelf{% endblock %}
+
+{% block content %}
+    <h1>Каталог книг</h1>
+
+    <form method="get" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;">
+        <input type="text" name="search" placeholder="Поиск по названию..." value="{{ request.GET.search }}" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1;">
+        <input type="number" name="price_min" placeholder="Цена от" value="{{ request.GET.price_min }}" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100px;">
+        <input type="number" name="price_max" placeholder="Цена до" value="{{ request.GET.price_max }}" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100px;">
+        <select name="sort" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <option value="">По умолчанию</option>
+            <option value="price_asc" {% if request.GET.sort == "price_asc" %}selected{% endif %}>Сначала дешёвые</option>
+            <option value="price_desc" {% if request.GET.sort == "price_desc" %}selected{% endif %}>Сначала дорогие</option>
+            <option value="rating" {% if request.GET.sort == "rating" %}selected{% endif %}>По высокому рейтингу</option>
+        </select>
+        <button type="submit" class="btn">Найти</button>
+    </form>
+
+    <p>Найдено книг: <strong>{{ books|length }}</strong></p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        {% for book in books %}
+            <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span style="font-size: 13px; color: #f59e0b; font-weight: bold;">★ {{ book.rating }}</span>
+                    <h3 style="margin: 6px 0;">{{ book.title }}</h3>
+                    <p style="color: #64748b; margin: 0 0 12px 0;">Автор: {{ book.author }}</p>
+                    <p style="font-size: 18px; font-weight: bold; color: #0284c7;">
+                        {% if book.price is not None %}{{ book.price }} сом{% else %}Бесплатно{% endif %}
+                    </p>
+                </div>
+                <a href="{% url 'book_detail' book.id %}" class="btn" style="text-align: center; margin-top: 10px;">Подробнее</a>
+            </div>
+        {% empty %}
+            <p>Книг пока нет. Добавьте 5–6 штук через <a href="/admin/">/admin/</a>!</p>
+        {% endfor %}
+    </div>
+{% endblock %}

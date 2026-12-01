@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookShelf — каталог книг{% endblock %}</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; }
+        header { background: #0f172a; color: #fff; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #cbd5e1; text-decoration: none; margin-right: 20px; font-weight: 500; }
+        header a:hover { color: #38bdf8; }
+        .logo { font-size: 22px; font-weight: bold; color: #fff; }
+        .container { max-width: 1000px; margin: 30px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .btn { display: inline-block; padding: 9px 16px; background: #0284c7; color: #fff; text-decoration: none; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; }
+        .btn:hover { background: #0369a1; }
+        .btn-back { background: #64748b; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <a href="{% url 'book_list' %}" class="logo">📚 BookShelf</a>
+        <a href="{% url 'book_list' %}">Все книги</a>
+    </div>
+    <div>
+        <a href="/admin/">Админ-панель</a>
+    </div>
+</header>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
