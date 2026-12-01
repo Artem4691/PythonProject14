@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Жанры и категории — GameHub{% endblock %}
+
+{% block content %}
+    <h1>Категории игр</h1>
+
+    <ul>
+        {% for category in categories %}
+            <li style="font-size: 18px; margin-bottom: 10px;">
+                <strong>{{ category.name }}</strong>
+            </li>
+        {% empty %}
+            <p>Категорий пока нет. Добавьте их через админку (/admin/)!</p>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'product_list' %}" class="btn btn-secondary">← Назад в каталог</a>
+{% endblock %}
