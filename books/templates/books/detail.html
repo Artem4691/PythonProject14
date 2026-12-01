@@ -13,6 +13,7 @@
     </p>
 
     <ul>
+        <li>Жанр: <strong>{{ book.category.name|default:"Без жанра" }}</strong></li>
         <li>Рейтинг читателей: <strong>★ {{ book.rating }} / 5.0</strong></li>
         <li>Объём: <strong>{{ book.pages }} стр.</strong></li>
         <li>Дата публикации: <strong>{{ book.published_date|date:"d.m.Y" }}</strong></li>

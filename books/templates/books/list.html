@@ -26,7 +26,11 @@
                 <div>
                     <span style="font-size: 13px; color: #f59e0b; font-weight: bold;">★ {{ book.rating }}</span>
                     <h3 style="margin: 6px 0;">{{ book.title }}</h3>
-                    <p style="color: #64748b; margin: 0 0 12px 0;">Автор: {{ book.author }}</p>
+                   <p style="color: #64748b; margin: 0 0 6px 0;">Автор: {{ book.author }}</p>
+                   <p style="color: #0284c7; font-size: 13px; margin: 0 0 12px 0;">
+                   Жанр: <strong>{{ book.category.name|default:"Без жанра" }}</strong>
+                   </p>
+
                     <p style="font-size: 18px; font-weight: bold; color: #0284c7;">
                         {% if book.price is not None %}{{ book.price }} сом{% else %}Бесплатно{% endif %}
                     </p>

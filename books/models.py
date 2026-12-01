@@ -1,7 +1,21 @@
 from django.db import models
 
 
+class Category(models.Model):
+    name = models.CharField(max_length=150, verbose_name="Название жанра")
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class Book(models.Model):
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name="Жанр",
+    )
     title = models.CharField(max_length=255, verbose_name="Название книги")
     author = models.CharField(max_length=150, verbose_name="Автор")
     price = models.FloatField(null=True, blank=True, verbose_name="Цена")
