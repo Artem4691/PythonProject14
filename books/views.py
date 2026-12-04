@@ -1,18 +1,18 @@
 from django.shortcuts import render
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
-from .models import Book
+from .models import Book, Category
 
 
 def book_list(request: HttpRequest) -> HttpResponse:
     books = Book.objects.all()
 
-    # Поиск по названию
+
     search: str | None = request.GET.get("search")
     if search:
         books = books.filter(title__icontains=search)
 
-    # Фильтр по диапазону цен
+
     price_min: str | None = request.GET.get("price_min")
     price_max: str | None = request.GET.get("price_max")
     if price_min:
@@ -20,7 +20,7 @@ def book_list(request: HttpRequest) -> HttpResponse:
     if price_max:
         books = books.filter(price__lte=price_max)
 
-    # Сортировка по цене или рейтингу
+
     sort: str | None = request.GET.get("sort")
     if sort == "price_asc":
         books = books.order_by("price")
@@ -35,3 +35,30 @@ def book_list(request: HttpRequest) -> HttpResponse:
 def book_detail(request: HttpRequest, id: int) -> HttpResponse:
     book = get_object_or_404(Book, id=id)
     return render(request, "books/detail.html", {"book": book})
+
+def book_create(request: HttpRequest) -> HttpResponse:
+    categories = Category.objects.all()
+
+    if request.method == "POST":
+        title = request.POST.get("title")
+        author = request.POST.get("author")
+        price = request.POST.get("price") or None
+        rating = request.POST.get("rating") or 5.0
+        pages = request.POST.get("pages")
+        description = request.POST.get("description")
+        published_date = request.POST.get("published_date")
+        category_id = request.POST.get("category") or None
+
+        Book.objects.create(
+            title=title,
+            author=author,
+            price=price,
+            rating=rating,
+            pages=pages,
+            description=description,
+            published_date=published_date,
+            category_id=category_id,
+        )
+        return redirect("book_list")
+
+    return render(request, "books/create.html", {"categories": categories})
