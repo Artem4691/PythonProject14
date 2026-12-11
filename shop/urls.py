@@ -16,10 +16,13 @@ Including another URLconf
 """
 
 
-from category.views import category_list, product_detail, product_list, product_create
+from category.views import product_create
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
-from books.views import book_detail, book_list, book_create
+from books.views import book_create, book_detail, book_list
+from category.views import category_list, product_detail, product_list
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -33,3 +36,6 @@ urlpatterns = [
     path("books/create/", book_create, name="book_create"),
     path("books/<int:id>/", book_detail, name="book_detail")
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

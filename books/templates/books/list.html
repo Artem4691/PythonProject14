@@ -21,6 +21,10 @@
     <p>Найдено книг: <strong>{{ books|length }}</strong></p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        {% if book.image %}
+    <img src="{{ book.image.url }}" alt="{{ book.title }}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 12px;">
+{% endif %}
+
         {% for book in books %}
             <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>

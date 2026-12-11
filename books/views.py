@@ -1,6 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404
+
+from .forms import BookForm
 from .models import Book, Category
 
 
@@ -37,7 +39,16 @@ def book_detail(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, "books/detail.html", {"book": book})
 
 def book_create(request: HttpRequest) -> HttpResponse:
-    categories = Category.objects.all()
+    if request.method == "POST":
+        form = BookForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect("book_list")
+    else:
+        form = BookForm()
+
+    return render(request, "books/create.html", {"form": form})
+
 
     if request.method == "POST":
         title = request.POST.get("title")

@@ -23,6 +23,7 @@ class Book(models.Model):
     pages = models.IntegerField(verbose_name="Количество страниц")
     description = models.TextField(verbose_name="Описание")
     published_date = models.DateField(verbose_name="Дата публикации")
+    image = models.ImageField(upload_to="books/", null=True, blank=True, verbose_name="Обложка")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
